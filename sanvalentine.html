@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    z-index: 5;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 16px;
+    color: #333;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #aaa;
+    color: white;
+    position: absolute;
+    right: 0;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#musicBtn {
+    margin-top: 10px;
+    background: #ff7aa2;
+    color: white;
+}
+
+/* corazones */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: rgba(255,255,255,0.8);
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-100vh); opacity:0;}
+}
+
+#final {
+    display: none;
+}
+
+#final img {
+    width: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Mi niñaaa 😽💗</h1>
+    <p>
+        A pesar de la distancia, cada día contigo es especial.  
+        Gracias por quedarte, por quererme, por aguantarme y por hacerme tan feliz.  
+        ¿Quieres ser mi San Valentín?
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Sí 💘</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <button id="musicBtn">🎵 Música</button>
+
+    <audio id="music" loop>
+        <source src="C:\Users\Sergio\Downloads\nuts - instrumental_spotdown.org.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<div class="container" id="final">
+    <h1>Sabía que dirías que sí 😭💗</h1>
+    <p>Te amo mucho mi niña hermosa 😽</p>
+    <img src=https://i.pinimg.com/originals/32/a6/2e/32a62eb98121d1bd6b5b09046e8ad53c.gif>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const musicBtn = document.getElementById('musicBtn');
+const music = document.getElementById('music');
+
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener('click', () => {
+    document.getElementById('main').style.display = 'none';
+    document.getElementById('final').style.display = 'block';
+});
+
+musicBtn.addEventListener('click', () => {
+    if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸️ Pausar música";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Música";
+    }
+});
+
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💗';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
